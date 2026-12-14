@@ -75,7 +75,7 @@ with left:
         color_discrete_map=ERA_COLORS, category_orders={"era": ERA_ORDER},
         labels={"avg_stops_per_driver": "Avg stops per driver per race", "year": "Season"},
     )
-    st.plotly_chart(style(fig), use_container_width=True)
+    st.plotly_chart(style(fig), width="stretch")
 
 with right:
     st.subheader("Median pit lane time")
@@ -84,7 +84,7 @@ with right:
         color_discrete_sequence=["#6C9BD2"],
         labels={"median_pit_s": "Seconds", "year": "Season"},
     )
-    st.plotly_chart(style(fig), use_container_width=True)
+    st.plotly_chart(style(fig), width="stretch")
 
 st.subheader("Pit lane time by team")
 teams = sorted(team_long["team"].unique())
@@ -95,4 +95,4 @@ fig = px.line(
     color_discrete_sequence=px.colors.qualitative.Pastel,
     labels={"median_pit_s": "Median seconds", "year": "Season"},
 )
-st.plotly_chart(style(fig), use_container_width=True)
+st.plotly_chart(style(fig), width="stretch")
