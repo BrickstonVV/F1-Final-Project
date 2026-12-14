@@ -7,6 +7,10 @@ This project is a data pipeline that answers one question: **how has Formula 1 p
 Requires Python 3.10+.
 
 ```bash
+# 0. Get the code and move into the project folder
+git clone https://github.com/BrickstonVV/F1-Final-Project.git
+cd F1-Final-Project/f1-pit-stop-pipeline
+
 # 1. Create and activate a virtual environment
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
