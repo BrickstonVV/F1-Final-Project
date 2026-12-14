@@ -7,6 +7,17 @@ import pandas as pd
 MIN_PIT_SECONDS = 10
 MAX_PIT_SECONDS = 60
 
+# Teams that were renamed over the years -> their current name
+TEAM_RENAMES = {
+    "Force India": "Aston Martin",
+    "Racing Point": "Aston Martin",
+    "Toro Rosso": "RB F1 Team",
+    "AlphaTauri": "RB F1 Team",
+    "Lotus F1": "Alpine F1 Team",
+    "Renault": "Alpine F1 Team",
+    "Alfa Romeo": "Sauber",
+}
+
 ERA_ORDER = ["Early Pirelli (2011-13)", "Hybrid (2014-21)", "Ground effect (2022+)"]
 
 
@@ -47,6 +58,9 @@ def clean_pit_stops(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     df = df.copy()
     df["duration_s"] = df["milliseconds"] / 1000
     df["team"] = df["team"].fillna("Unknown")
+
+    df["team"] = df["team"].replace(TEAM_RENAMES)
+
     df = df.dropna(subset=["duration_s", "year"])
     df["year"] = df["year"].astype(int)
     df["era"] = df["year"].apply(assign_era)
