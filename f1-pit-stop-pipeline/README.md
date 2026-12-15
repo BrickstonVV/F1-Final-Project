@@ -45,4 +45,4 @@ python -m pytest
 - Pit-stop data is only available from the 2011 season onward. Pit time is measured from pit lane entry to exit, not time stationary in the box.
 
 ## AI use statement
-I used Claude to test, and Streamlit dashboard. I ran and reviewed all code myself, checked the output against the raw data, and made changes where the AI's version was wrong or didn't fit the real data (described in my reflection video).
+I used Claude to test and write outlines of code, and Streamlit. I ran and reviewed all code myself, checked the output against the raw data, and made changes where the AI's version was wrong or didn't fit the real data (described in my reflection video).
